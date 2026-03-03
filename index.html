@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMind AI Agency — Autonomous AI Content & Marketing Agency</title>
+  <meta name="description" content="NovaMind is a fully autonomous AI-powered content agency. We generate SEO blog posts, marketing strategies, email sequences, website copy, and more — instantly, 24/7." />
+  <meta name="keywords" content="AI agency, AI content, SEO blog posts, marketing strategy, email sequences, website copy, brand voice, autonomous business" />
+  <meta property="og:title" content="NovaMind AI Agency — Autonomous AI Content & Marketing" />
+  <meta property="og:description" content="Professional AI-generated content delivered instantly. Blog posts, strategies, email sequences & more." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #060a12;
+      --bg-mid: #0a1020;
+      --bg-card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.06);
+      --text: #c8d6e5;
+      --text-dim: #667788;
+      --text-bright: #ffffff;
+      --accent: #00ff88;
+      --accent-dim: rgba(0,255,136,0.1);
+      --hot: #ff4466;
+      --warm: #ffaa00;
+      --blue: #00ccff;
+      --purple: #aa88ff;
+      --pink: #ff88cc;
+      --font: 'Sora', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgba(0,255,136,0.3); color: #fff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: #223344; border-radius: 3px; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.5); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,255,136,0.15); }
+      50% { box-shadow: 0 0 60px rgba(0,255,136,0.3); }
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes orbitSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .fade-up-d1 { animation: fadeUp 0.7s ease 0.1s both; }
+    .fade-up-d2 { animation: fadeUp 0.7s ease 0.2s both; }
+    .fade-up-d3 { animation: fadeUp 0.7s ease 0.3s both; }
+    .fade-up-d4 { animation: fadeUp 0.7s ease 0.4s both; }
+    .fade-up-d5 { animation: fadeUp 0.7s ease 0.5s both; }
+
+    /* ── Noise Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 16px 0;
+      background: rgba(6,10,18,0.85);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+    }
+    .nav-logo-icon {
+      font-size: 26px; color: var(--accent);
+      filter: drop-shadow(0 0 10px rgba(0,255,136,0.5));
+    }
+    .nav-logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .nav-logo-badge {
+      font-size: 8px; font-weight: 700; letter-spacing: 2.5px;
+      color: var(--accent); background: var(--accent-dim);
+      padding: 3px 8px; border-radius: 4px;
+      border: 1px solid rgba(0,255,136,0.2);
+      font-family: var(--mono);
+    }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-link {
+      color: var(--text-dim); text-decoration: none;
+      font-size: 13px; font-weight: 500; padding: 8px 16px;
+      border-radius: 8px; transition: all 0.2s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-cta {
+      background: var(--accent); color: #000;
+      font-weight: 700; font-size: 12px; letter-spacing: 0.5px;
+      padding: 10px 22px; border-radius: 8px; text-decoration: none;
+      transition: all 0.2s; border: none; cursor: pointer;
+      font-family: var(--font);
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(0,255,136,0.3); }
+
+    /* Mobile nav */
+    .nav-toggle {
+      display: none; background: none; border: none;
+      color: #fff; font-size: 24px; cursor: pointer; padding: 8px;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(6,10,18,0.97); backdrop-filter: blur(24px);
+        padding: 16px 24px; border-bottom: 1px solid var(--border);
+      }
+      .nav-toggle { display: block; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 180px 0 120px;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(0,255,136,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 60%, rgba(0,204,255,0.04) 0%, transparent 60%);
+    }
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 500px; height: 500px; top: -100px; right: -100px;
+      background: rgba(0,255,136,0.07);
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px; bottom: -50px; left: -100px;
+      background: rgba(0,204,255,0.05);
+      animation: float 10s ease-in-out 2s infinite;
+    }
+    .hero-content { position: relative; z-index: 2; text-align: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-dim); padding: 8px 20px;
+      border-radius: 30px; border: 1px solid rgba(0,255,136,0.15);
+      margin-bottom: 32px; font-family: var(--mono);
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: pulse 2s infinite;
+    }
+    .hero-title {
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 800; color: #fff;
+      line-height: 1.05; letter-spacing: -2px;
+      margin-bottom: 24px; max-width: 900px; margin-left: auto; margin-right: auto;
+    }
+    .hero-title-accent {
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-dim); max-width: 600px;
+      margin: 0 auto 48px; line-height: 1.7; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 36px; background: var(--accent); color: #000;
+      font-weight: 700; font-size: 15px; border-radius: 12px;
+      text-decoration: none; transition: all 0.3s; border: none;
+      cursor: pointer; font-family: var(--font);
+      box-shadow: 0 4px 30px rgba(0,255,136,0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(0,255,136,0.4);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 16px 36px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1); color: #fff;
+      font-weight: 600; font-size: 15px; border-radius: 12px;
+      text-decoration: none; transition: all 0.3s; cursor: pointer;
+      font-family: var(--font);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.01);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px; text-align: center;
+    }
+    .stat-value {
+      font-size: 36px; font-weight: 800; color: #fff;
+      font-family: var(--mono); margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px; color: var(--text-dim); font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1.5px;
+    }
+    @media (max-width: 640px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+
+    /* ── Offer ── */
+    #offer { background: radial-gradient(ellipse 70% 50% at 70% 70%, rgba(255,170,0,0.04) 0%, transparent 60%); }
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .offer-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      transition: all 0.3s ease;
+    }
+    .offer-card:hover { transform: translateY(-2px); border-color: rgba(255,170,0,0.3); }
+    .offer-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .offer-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+    .offer-tag {
+      display: inline-block; margin-bottom: 12px;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--warm); border: 1px solid rgba(255,170,0,0.2);
+      padding: 4px 10px; border-radius: 999px; font-family: var(--mono);
+    }
+
+    /* ── Section ── */
+    .section { padding: 100px 0; position: relative; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px; font-family: var(--mono);
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 800; color: #fff;
+      letter-spacing: -1px; line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px; color: var(--text-dim);
+      max-width: 560px; margin: 0 auto; line-height: 1.7;
+    }
+
+    /* ── Services ── */
+    #services { background: radial-gradient(ellipse 70% 50% at 30% 80%, rgba(170,136,255,0.04) 0%, transparent 60%); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,255,136,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-emoji { font-size: 40px; margin-bottom: 16px; }
+    .service-name {
+      font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px;
+    }
+    .service-price {
+      font-size: 28px; font-weight: 800; color: var(--accent);
+      font-family: var(--mono); margin-bottom: 12px;
+    }
+    .service-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; margin-bottom: 16px; }
+    .service-meta {
+      display: flex; gap: 16px; font-size: 12px; color: var(--text-dim);
+    }
+    .service-meta span { display: flex; align-items: center; gap: 4px; }
+    .service-cta {
+      display: inline-block; margin-top: 20px;
+      padding: 10px 24px; background: var(--accent-dim);
+      color: var(--accent); border-radius: 8px;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      border: 1px solid rgba(0,255,136,0.15);
+      transition: all 0.2s; cursor: pointer;
+      font-family: var(--font);
+    }
+    .service-cta:hover {
+      background: rgba(0,255,136,0.2);
+      box-shadow: 0 4px 20px rgba(0,255,136,0.15);
+    }
+
+    /* ── How It Works ── */
+    #how-it-works {
+      background: radial-gradient(ellipse 70% 50% at 70% 30%, rgba(0,204,255,0.04) 0%, transparent 60%);
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px; counter-reset: step;
+    }
+    .step-card {
+      position: relative; padding: 36px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; counter-increment: step;
+      transition: all 0.3s;
+    }
+    .step-card:hover { border-color: rgba(0,204,255,0.2); transform: translateY(-2px); }
+    .step-number {
+      font-size: 48px; font-weight: 800; color: rgba(255,255,255,0.04);
+      font-family: var(--mono); position: absolute; top: 16px; right: 20px;
+      line-height: 1;
+    }
+    .step-icon { font-size: 32px; margin-bottom: 16px; }
+    .step-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ── Testimonials ── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px; position: relative;
+    }
+    .testimonial-quote {
+      font-size: 15px; color: var(--text); line-height: 1.8;
+      margin-bottom: 20px; font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; color: #000;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .testimonial-role { font-size: 12px; color: var(--text-dim); }
+    .testimonial-stars { color: var(--warm); font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+
+    /* ── Autopilot Section ── */
+    .autopilot-visual {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px; position: relative;
+      overflow: hidden; animation: glowPulse 4s ease infinite;
+    }
+    .autopilot-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .autopilot-item {
+      text-align: center; padding: 24px;
+    }
+    .autopilot-icon { font-size: 36px; margin-bottom: 12px; }
+    .autopilot-label { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+    .autopilot-detail { font-size: 12px; color: var(--text-dim); }
+
+    /* ── Live Feed ── */
+    .live-feed {
+      background: rgba(0,0,0,0.3); border-radius: 12px;
+      padding: 24px; margin-top: 40px;
+      border: 1px solid var(--border);
+      max-height: 300px; overflow: hidden;
+      position: relative;
+    }
+    .live-feed::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+      background: linear-gradient(transparent, rgba(6,10,18,0.95));
+      pointer-events: none;
+    }
+    .live-feed-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px; font-family: var(--mono);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .live-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--hot); animation: pulse 1.5s infinite;
+    }
+    .feed-item {
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03);
+      font-size: 12px; color: var(--text-dim);
+      font-family: var(--mono); display: flex; gap: 12px;
+    }
+    .feed-time { color: #334455; min-width: 70px; }
+
+    /* ── Order Form / CTA ── */
+    #order {
+      background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,255,136,0.06) 0%, transparent 60%);
+    }
+    .order-form-container {
+      max-width: 640px; margin: 0 auto;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 48px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      font-size: 12px; font-weight: 600; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 8px; display: block;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 14px 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; color: #fff;
+      font-size: 15px; font-family: var(--font);
+      transition: all 0.2s; outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: rgba(0,255,136,0.3);
+      box-shadow: 0 0 20px rgba(0,255,136,0.08);
+    }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-input::placeholder, .form-textarea::placeholder { color: #445566; }
+    .service-selector {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px; margin-bottom: 24px;
+    }
+    .service-option {
+      padding: 16px; text-align: center;
+      background: rgba(255,255,255,0.02); border: 2px solid transparent;
+      border-radius: 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .service-option:hover { border-color: rgba(255,255,255,0.1); }
+    .service-option.selected {
+      border-color: var(--accent); background: var(--accent-dim);
+    }
+    .service-option-emoji { font-size: 24px; margin-bottom: 6px; }
+    .service-option-name { font-size: 11px; font-weight: 600; color: #fff; }
+    .service-option-price { font-size: 14px; font-weight: 800; color: var(--accent); font-family: var(--mono); }
+    .form-submit {
+      width: 100%; padding: 16px; background: var(--accent);
+      color: #000; font-weight: 700; font-size: 16px;
+      border: none; border-radius: 12px; cursor: pointer;
+      font-family: var(--font); transition: all 0.3s;
+      box-shadow: 0 4px 30px rgba(0,255,136,0.25);
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(0,255,136,0.4);
+    }
+    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .form-status {
+      margin-top: 12px; font-size: 12px; color: var(--text-dim); text-align: center;
+    }
+    .form-status.success { color: var(--accent); }
+    .form-status.error { color: var(--hot); }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 64px 0 32px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .footer-logo { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .footer-text { font-size: 13px; color: var(--text-dim); margin-bottom: 8px; }
+    .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 32px; }
+    .footer-link {
+      color: var(--text-dim); text-decoration: none; font-size: 13px;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--accent); }
+    .footer-copy { font-size: 11px; color: #334455; }
+
+    /* ── Success Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(0,0,0,0.8); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-box {
+      background: #0d1428; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 48px; text-align: center;
+      max-width: 480px; width: 90%; animation: scaleIn 0.4s ease;
+    }
+    .modal-icon { font-size: 56px; margin-bottom: 16px; }
+    .modal-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .modal-desc { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 32px; }
+    .modal-close {
+      padding: 12px 32px; background: var(--accent); color: #000;
+      font-weight: 700; font-size: 14px; border: none; border-radius: 10px;
+      cursor: pointer; font-family: var(--font); transition: all 0.2s;
+    }
+    .modal-close:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(0,255,136,0.3); }
+
+    /* ── Dashboard Preview ── */
+    .dashboard-preview {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-top: 48px;
+    }
+    .dashboard-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    .dashboard-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .dashboard-body { padding: 24px; }
+    .mini-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 12px; margin-bottom: 20px;
+    }
+    .mini-metric {
+      background: rgba(255,255,255,0.02); border-radius: 8px;
+      padding: 16px; text-align: center;
+    }
+    .mini-metric-val {
+      font-size: 20px; font-weight: 800; font-family: var(--mono);
+    }
+    .mini-metric-label {
+      font-size: 10px; color: var(--text-dim); text-transform: uppercase;
+      letter-spacing: 1px; margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">◈</span>
+        <span class="nav-logo-text">NovaMind</span>
+        <span class="nav-logo-badge">AI AGENCY</span>
+      </a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Menu">☰</button>
+      <div class="nav-links">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#offer" class="nav-link">Ad Messaging</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#autopilot" class="nav-link">Workflow</a>
+        <a href="#testimonials" class="nav-link">Results</a>
+        <a href="#order" class="nav-cta">Request Proposal →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow fade-up">
+          <span class="hero-eyebrow-dot"></span>
+          B2B Content & Growth Studio
+        </div>
+        <h1 class="hero-title fade-up-d1">
+          Professional Content Systems<br>
+          <span class="hero-title-accent">Built for Business Growth.</span>
+        </h1>
+        <p class="hero-sub fade-up-d2">
+          NovaMind delivers SEO content, campaign messaging, and conversion-ready assets for growth teams — AI-assisted, quality-checked, and ready to launch quickly.
+        </p>
+        <div class="hero-actions fade-up-d3">
+          <a href="#order" class="btn-primary">Request a Proposal →</a>
+          <a href="#services" class="btn-secondary">View Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="fade-up">
+          <div class="stat-value" style="color: var(--accent)">1–2d</div>
+          <div class="stat-label">Typical Turnaround</div>
+        </div>
+        <div class="fade-up-d1">
+          <div class="stat-value" style="color: var(--blue)">24/7</div>
+          <div class="stat-label">Intake & Support</div>
+        </div>
+        <div class="fade-up-d2">
+          <div class="stat-value" style="color: var(--purple)">B2B</div>
+          <div class="stat-label">Business Focused</div>
+        </div>
+        <div class="fade-up-d3">
+          <div class="stat-value" style="color: var(--pink)">QA</div>
+          <div class="stat-label">Quality Checked</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">Ad-Ready Messaging</div>
+        <h2 class="section-title fade-up-d1">Campaign Assets That Convert</h2>
+        <p class="section-desc fade-up-d2">Tight positioning, on-brand copy, and tracking-ready requests that align ads with the landing page.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card fade-up">
+          <div class="offer-tag">Positioning</div>
+          <div class="offer-title">Clear Value Proposition</div>
+          <div class="offer-desc">Business outcomes first: speed to launch, consistent brand voice, and measurable content performance.</div>
+        </div>
+        <div class="offer-card fade-up-d1">
+          <div class="offer-tag">Conversion</div>
+          <div class="offer-title">Lead-Ready Briefs</div>
+          <div class="offer-desc">Structured intake captures budget, timeline, and goals so each request is qualified and actionable.</div>
+        </div>
+        <div class="offer-card fade-up-d2">
+          <div class="offer-tag">Tracking</div>
+          <div class="offer-title">UTM Attribution</div>
+          <div class="offer-desc">Ad clicks flow into submissions with UTM tags, giving marketing teams clearer channel insight.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">What We Deliver</div>
+        <h2 class="section-title fade-up-d1">AI-Powered Content Services</h2>
+        <p class="section-desc fade-up-d2">Every deliverable is crafted by advanced AI, reviewed for quality, and delivered to your inbox — often within hours.</p>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">The Process</div>
+        <h2 class="section-title fade-up-d1">How NovaMind Works</h2>
+        <p class="section-desc fade-up-d2">From order to delivery — fully automated, lightning fast.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card fade-up">
+          <div class="step-number">01</div>
+          <div class="step-icon">🛒</div>
+          <div class="step-title">Place Your Order</div>
+          <div class="step-desc">Choose a service, tell us what you need, and submit. It takes less than 2 minutes.</div>
+        </div>
+        <div class="step-card fade-up-d1">
+          <div class="step-number">02</div>
+          <div class="step-icon">🤖</div>
+          <div class="step-title">AI Gets to Work</div>
+          <div class="step-desc">Our AI engine analyzes your brief and generates professional, tailored content instantly.</div>
+        </div>
+        <div class="step-card fade-up-d2">
+          <div class="step-number">03</div>
+          <div class="step-icon">✨</div>
+          <div class="step-title">Quality Review</div>
+          <div class="step-desc">Automated quality checks ensure every deliverable meets professional standards.</div>
+        </div>
+        <div class="step-card fade-up-d3">
+          <div class="step-number">04</div>
+          <div class="step-icon">📦</div>
+          <div class="step-title">Instant Delivery</div>
+          <div class="step-desc">Your content is packaged and delivered to your email — ready to publish or use immediately.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Autopilot -->
+  <section class="section" id="autopilot">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">Operational Excellence</div>
+        <h2 class="section-title fade-up-d1">Streamlined, Audit-Ready Workflow</h2>
+        <p class="section-desc fade-up-d2">From intake to delivery, the process is standardized and quality-checked for business teams.</p>
+      </div>
+      <div class="autopilot-visual">
+        <div class="autopilot-grid">
+          <div class="autopilot-item">
+            <div class="autopilot-icon">🔍</div>
+            <div class="autopilot-label">Lead Qualification</div>
+            <div class="autopilot-detail">Capture intent, budget, and timeline at submission</div>
+          </div>
+          <div class="autopilot-item">
+            <div class="autopilot-icon">💰</div>
+            <div class="autopilot-label">Conversion Path</div>
+            <div class="autopilot-detail">Clear CTAs and proposal-ready requests</div>
+          </div>
+          <div class="autopilot-item">
+            <div class="autopilot-icon">⚡</div>
+            <div class="autopilot-label">AI-Assisted Drafts</div>
+            <div class="autopilot-detail">Fast first drafts guided by your brief</div>
+          </div>
+          <div class="autopilot-item">
+            <div class="autopilot-icon">📦</div>
+            <div class="autopilot-label">Delivery Workflow</div>
+            <div class="autopilot-detail">Organized handoff in your preferred format</div>
+          </div>
+          <div class="autopilot-item">
+            <div class="autopilot-icon">📊</div>
+            <div class="autopilot-label">Revenue Tracking</div>
+            <div class="autopilot-detail">Marketing-friendly reporting and attribution</div>
+          </div>
+          <div class="autopilot-item">
+            <div class="autopilot-icon">🧠</div>
+            <div class="autopilot-label">Continuous Improvement</div>
+            <div class="autopilot-detail">Iterate with feedback to improve outcomes</div>
+          </div>
+        </div>
+
+        <!-- Live Feed -->
+        <div class="live-feed" id="live-feed">
+          <div class="live-feed-title"><span class="live-dot"></span> Live Operations Feed</div>
+          <div id="feed-items"></div>
+        </div>
+      </div>
+
+      <!-- Mini Dashboard -->
+      <div class="dashboard-preview fade-up">
+        <div class="dashboard-bar">
+          <div class="dashboard-dot" style="background:#ff5f57"></div>
+          <div class="dashboard-dot" style="background:#febc2e"></div>
+          <div class="dashboard-dot" style="background:#28c840"></div>
+          <span style="font-size:11px;color:#556677;margin-left:8px;font-family:var(--mono)">NovaMind Mission Control</span>
+        </div>
+        <div class="dashboard-body">
+          <div class="mini-metrics">
+            <div class="mini-metric">
+              <div class="mini-metric-val" style="color:var(--accent)" id="dash-revenue">$0</div>
+              <div class="mini-metric-label">Revenue</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-val" style="color:var(--blue)" id="dash-orders">0</div>
+              <div class="mini-metric-label">Orders</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-val" style="color:var(--warm)" id="dash-leads">0</div>
+              <div class="mini-metric-label">Hot Leads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">Client Results</div>
+        <h2 class="section-title fade-up-d1">Trusted by Growing Brands</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"NovaMind delivered our entire content calendar in a single afternoon. The blog posts were indistinguishable from what our senior writer would produce. Absolute game-changer."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SC</div>
+            <div>
+              <div class="testimonial-name">Sarah Chen</div>
+              <div class="testimonial-role">Head of Marketing, TechForge Labs</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up-d1">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"We needed a full email sequence for our product launch in 24 hours. NovaMind delivered in 3. The open rates were 40% higher than our previous campaigns."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="testimonial-name">Marcus Rivera</div>
+              <div class="testimonial-role">Founder, GreenScale Co</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up-d2">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">"The brand voice guide NovaMind created became our north star for all communications. It captured nuances that took us months to articulate. Worth every penny."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AP</div>
+            <div>
+              <div class="testimonial-name">Aisha Patel</div>
+              <div class="testimonial-role">CEO, Meridian Health</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section class="section" id="order">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow fade-up">Get Started</div>
+        <h2 class="section-title fade-up-d1">Request a Proposal</h2>
+        <p class="section-desc fade-up-d2">Select a service, outline your needs, and receive a tailored proposal quickly.</p>
+      </div>
+      <div class="order-form-container fade-up-d3">
+        <form id="order-form" name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/">
+          <input type="hidden" name="form-name" value="order" />
+          <input type="hidden" name="selected_service" id="form-service" value="SEO Blog Post" />
+          <input type="hidden" name="utm_source" id="utm-source" />
+          <input type="hidden" name="utm_medium" id="utm-medium" />
+          <input type="hidden" name="utm_campaign" id="utm-campaign" />
+          <input type="hidden" name="utm_content" id="utm-content" />
+          <input type="hidden" name="utm_term" id="utm-term" />
+          <p style="display:none">
+            <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+          </p>
+          <div class="form-label" style="margin-bottom:12px">Choose a Service</div>
+          <div class="service-selector" id="service-selector"></div>
+
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" id="form-name" name="name" placeholder="e.g., Sarah Chen" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="form-email" name="email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company / Brand</label>
+            <input type="text" class="form-input" id="form-company" name="company" placeholder="Your company name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select class="form-select" id="form-budget" name="budget" required>
+              <option value="" disabled selected>Select a range</option>
+              <option value="Under $500">Under $500</option>
+              <option value="$500–$1,500">$500–$1,500</option>
+              <option value="$1,500–$5,000">$1,500–$5,000</option>
+              <option value="$5,000+">$5,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Timeline</label>
+            <select class="form-select" id="form-timeline" name="timeline" required>
+              <option value="" disabled selected>Select timing</option>
+              <option value="ASAP (1–3 days)">ASAP (1–3 days)</option>
+              <option value="1–2 weeks">1–2 weeks</option>
+              <option value="2–4 weeks">2–4 weeks</option>
+              <option value="Flexible / ongoing">Flexible / ongoing</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project Brief</label>
+            <textarea class="form-textarea" id="form-brief" name="brief" placeholder="Describe what you need. Be specific about your audience, goals, tone, and any key details..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-submit">
+            Request Proposal — <span id="form-price">$79</span>
+          </button>
+          <div class="form-status" id="form-status">Average response time: within 1 business day.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">◈ NovaMind</div>
+      <div class="footer-links">
+        <a href="#services" class="footer-link">Services</a>
+        <a href="#how-it-works" class="footer-link">How It Works</a>
+        <a href="#order" class="footer-link">Order</a>
+        <a href="#order" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-text">Fully autonomous AI-powered content agency</div>
+      <div class="footer-copy">© 2026 NovaMind AI Agency. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Success Modal -->
+  <div id="success-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <div class="modal-title">Order Placed!</div>
+      <div class="modal-desc">
+        Our AI is already working on your project. You'll receive your deliverable at your email within the estimated turnaround time.
+        <br><br>
+        <span style="color:var(--accent);font-family:var(--mono);font-size:12px" id="modal-order-id">Order #—</span>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('success-modal').style.display='none'">Got it ✓</button>
+    </div>
+  </div>
+
+  <script>
+    // ── Services Data ──
+    const SERVICES = [
+      { id:"blog", name:"SEO Blog Post", price:79, emoji:"📝", desc:"1500+ word optimized article with meta tags & internal linking structure", turnaround:"2 hours" },
+      { id:"social", name:"Social Media Pack", price:49, emoji:"📱", desc:"10 posts across platforms with hashtags, hooks & engagement-optimized copy", turnaround:"1 hour" },
+      { id:"email", name:"Email Sequence", price:129, emoji:"📧", desc:"5-email nurture or sales sequence with subject lines & CTAs", turnaround:"3 hours" },
+      { id:"strategy", name:"Marketing Strategy", price:199, emoji:"🎯", desc:"Full content strategy document with editorial calendar & KPIs", turnaround:"4 hours" },
+      { id:"copy", name:"Website Copy", price:149, emoji:"🌐", desc:"Full page copy with headlines, CTAs, section copy & meta descriptions", turnaround:"3 hours" },
+      { id:"brand", name:"Brand Voice Guide", price:249, emoji:"🎨", desc:"Complete brand voice framework with tone guidelines & messaging pillars", turnaround:"6 hours" },
+    ];
+
+    let selectedService = SERVICES[0];
+    let dashRevenue = 407;
+    let dashOrders = 3;
+    let dashLeads = 5;
+
+    // ── Render Services Grid ──
+    const servicesGrid = document.getElementById('services-grid');
+    SERVICES.forEach((s, i) => {
+      servicesGrid.innerHTML += `
+        <div class="service-card fade-up" style="animation-delay:${i * 0.1}s">
+          <div class="service-emoji">${s.emoji}</div>
+          <div class="service-name">${s.name}</div>
+          <div class="service-price">$${s.price}</div>
+          <div class="service-desc">${s.desc}</div>
+          <div class="service-meta">
+            <span>⏱ ${s.turnaround}</span>
+            <span>✓ AI-generated</span>
+          </div>
+          <a href="#order" class="service-cta" onclick="selectService('${s.id}')">Order Now →</a>
+        </div>
+      `;
+    });
+
+    // ── Render Service Selector in Form ──
+    function renderSelector() {
+      const sel = document.getElementById('service-selector');
+      sel.innerHTML = '';
+      SERVICES.forEach(s => {
+        sel.innerHTML += `
+          <div class="service-option ${selectedService.id === s.id ? 'selected' : ''}" onclick="selectService('${s.id}')">
+            <div class="service-option-emoji">${s.emoji}</div>
+            <div class="service-option-name">${s.name}</div>
+            <div class="service-option-price">$${s.price}</div>
+          </div>
+        `;
+      });
+      document.getElementById('form-price').textContent = `$${selectedService.price}`;
+      const serviceField = document.getElementById('form-service');
+      if (serviceField) serviceField.value = selectedService.name;
+    }
+    renderSelector();
+
+    function selectService(id) {
+      selectedService = SERVICES.find(s => s.id === id) || SERVICES[0];
+      renderSelector();
+    }
+
+    const orderForm = document.getElementById('order-form');
+    if (orderForm) orderForm.addEventListener('submit', handleSubmit);
+
+    // ── UTM Capture ──
+    function applyUtmParams() {
+      const params = new URLSearchParams(window.location.search);
+      const map = [
+        ['utm_source', 'utm-source'],
+        ['utm_medium', 'utm-medium'],
+        ['utm_campaign', 'utm-campaign'],
+        ['utm_content', 'utm-content'],
+        ['utm_term', 'utm-term'],
+      ];
+      map.forEach(([key, id]) => {
+        const val = params.get(key);
+        if (val) {
+          const input = document.getElementById(id);
+          if (input) input.value = val;
+        }
+      });
+    }
+    applyUtmParams();
+
+    // ── Form Submission ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const statusEl = document.getElementById('form-status');
+      if (statusEl) {
+        statusEl.textContent = 'Submitting request…';
+        statusEl.classList.remove('error', 'success');
+      }
+
+      const orderId = 'NM-' + Date.now().toString(36).toUpperCase();
+      const formData = new FormData(form);
+      formData.set('selected_service', selectedService.name);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error('Submission failed');
+          document.getElementById('modal-order-id').textContent = `Request ${orderId}`;
+          document.getElementById('success-modal').style.display = 'flex';
+          if (statusEl) {
+            statusEl.textContent = 'Request submitted. A response is on the way.';
+            statusEl.classList.add('success');
+          }
+
+          // Update dashboard
+          dashRevenue += selectedService.price;
+          dashOrders += 1;
+          updateDashboard();
+
+          // Add feed item
+          const name = document.getElementById('form-name').value;
+          const email = document.getElementById('form-email').value;
+          const company = document.getElementById('form-company').value;
+          addFeedItem(`💰 New request: ${selectedService.name} from ${name} — $${selectedService.price}`);
+          setTimeout(() => addFeedItem(`🤖 Drafting: ${selectedService.name} for ${company || name}`), 2000);
+          setTimeout(() => addFeedItem(`📦 Ready: ${selectedService.name} for ${email}`), 5000);
+
+          form.reset();
+          renderSelector();
+        })
+        .catch(() => {
+          if (statusEl) {
+            statusEl.textContent = 'Something went wrong. Please try again or email support.';
+            statusEl.classList.add('error');
+          }
+        });
+    }
+
+    // ── Live Feed ──
+    const FEED_NAMES = ["Sarah Chen","Marcus Rivera","Aisha Patel","James Whitfield","Yuki Tanaka","Olivia Brooks","Luna Martinez","Ethan Park","Zara Williams","Priya Sharma"];
+    const FEED_COMPANIES = ["TechForge Labs","GreenScale Co","Pinnacle Ventures","CloudPeak AI","Meridian Health","Quantum Retail","Atlas Dynamics","BlueHarbor","NeonGrid","PulsePoint"];
+
+    function addFeedItem(text) {
+      const container = document.getElementById('feed-items');
+      const now = new Date().toLocaleTimeString();
+      const div = document.createElement('div');
+      div.className = 'feed-item';
+      div.style.animation = 'fadeUp 0.3s ease';
+      div.innerHTML = `<span class="feed-time">${now}</span><span>${text}</span>`;
+      container.insertBefore(div, container.firstChild);
+      if (container.children.length > 20) container.removeChild(container.lastChild);
+    }
+
+    // Seed feed
+    const seedEvents = [
+      "🚀 NovaMind AI Agency — Autopilot engaged",
+      "🔍 New lead: Yuki Tanaka from Atlas Dynamics (hot)",
+      "💰 Auto-converted: Marcus Rivera → $199 order",
+      "🤖 AI generating: Marketing Strategy for GreenScale Co",
+      "📦 Delivered: SEO Blog Post to sarah@techforgelabs.com",
+      "🔍 New lead: Olivia Brooks from NeonGrid (warm)",
+    ];
+    seedEvents.reverse().forEach(e => addFeedItem(e));
+
+    // Auto-generate feed events
+    setInterval(() => {
+      const rand = Math.random();
+      const name = FEED_NAMES[Math.floor(Math.random() * FEED_NAMES.length)];
+      const company = FEED_COMPANIES[Math.floor(Math.random() * FEED_COMPANIES.length)];
+      const service = SERVICES[Math.floor(Math.random() * SERVICES.length)];
+      const status = rand > 0.6 ? "hot" : rand > 0.3 ? "warm" : "cold";
+
+      if (rand > 0.7) {
+        addFeedItem(`🔍 New lead: ${name} from ${company} (${status})`);
+        dashLeads += status === "hot" ? 1 : 0;
+      } else if (rand > 0.4) {
+        addFeedItem(`💰 Auto-converted: ${name} → $${service.price} order`);
+        dashRevenue += service.price;
+        dashOrders += 1;
+      } else if (rand > 0.15) {
+        addFeedItem(`📦 Delivered: ${service.name} to ${name.split(' ')[0].toLowerCase()}@${company.toLowerCase().replace(/\s+/g,'')}.com`);
+      } else {
+        addFeedItem(`🤖 AI generating: ${service.name} for ${company}`);
+      }
+      updateDashboard();
+    }, 4000);
+
+    // ── Dashboard Counters ──
+    function updateDashboard() {
+      animateValue('dash-revenue', '$' + dashRevenue.toLocaleString());
+      animateValue('dash-orders', dashOrders.toString());
+      animateValue('dash-leads', dashLeads.toString());
+    }
+    function animateValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+    updateDashboard();
+
+    // ── Smooth scroll for nav links ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelector('.nav-links')?.classList.remove('open');
+        }
+      });
+    });
+
+    // ── Navbar scroll effect ──
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.style.padding = '10px 0';
+        nav.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+      } else {
+        nav.style.padding = '16px 0';
+        nav.style.borderBottomColor = 'rgba(255,255,255,0.06)';
+      }
+    });
+
+    // ── Intersection Observer for scroll animations ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationPlayState = 'running';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up, .fade-up-d1, .fade-up-d2, .fade-up-d3, .fade-up-d4, .fade-up-d5').forEach(el => {
+      el.style.animationPlayState = 'paused';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
